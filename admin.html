@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin — Piket Kelas</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/common.js"></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body class="wide">
+  <header class="top">
+    <div class="top-in">
+      <h1 class="brand">🧹 Admin Piket</h1>
+      <span class="spacer"></span>
+      <a class="btn btn-ghost" href="/">Leaderboard</a>
+      <button id="keluar" class="btn" type="button" hidden>Keluar</button>
+      <button id="tema" class="btn btn-icon" type="button" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+    </div>
+  </header>
+  <main class="container" id="utama">
+    <p id="memuat" class="muted">Memuat…</p>
+
+    <section id="login" class="card login" hidden>
+      <h2 class="h2">Masuk admin</h2>
+      <form id="form-login" novalidate>
+        <label class="blok" for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label class="blok" for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <p id="login-err" class="err" role="alert" hidden></p>
+        <p><button class="btn btn-primary" type="submit" id="btn-login">Masuk</button></p>
+      </form>
+    </section>
+
+    <section id="app" hidden>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Menu admin"></div>
+      <div id="panel" role="tabpanel" tabindex="-1"></div>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

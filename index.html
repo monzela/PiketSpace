@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard Piket Kelas</title>
+  <meta name="description" content="Peringkat hari piket kelas berdasarkan skor kebersihan.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/common.js"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#utama">Lewati ke konten</a>
+  <header class="top">
+    <div class="top-in">
+      <h1 class="brand">🧹 Piket Kelas</h1>
+      <span class="spacer"></span>
+      <a class="btn btn-ghost" href="/admin">Admin</a>
+      <button id="tema" class="btn btn-icon" type="button" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+    </div>
+  </header>
+
+  <main id="utama" class="container">
+    <div class="tabs" role="tablist" aria-label="Tampilan">
+      <button class="tab" role="tab" id="t-lb" data-tab="lb" aria-selected="true" aria-controls="v-lb">Leaderboard</button>
+      <button class="tab" role="tab" id="t-rekap" data-tab="rekap" aria-selected="false" aria-controls="v-rekap">Rekap Bulanan</button>
+    </div>
+    <p id="err" class="err" role="alert" hidden></p>
+
+    <section id="v-lb" role="tabpanel" aria-labelledby="t-lb">
+      <div id="lb-panel" class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="lb-judul" class="h2">Leaderboard</h2>
+            <p class="muted" id="lb-sub">Memuat…</p>
+          </div>
+          <button id="btn-tv" class="btn" type="button">⛶ Layar penuh</button>
+        </div>
+        <ol id="lb" class="list" aria-busy="true"></ol>
+        <p class="muted small note">Skor = rata-rata nilai piket bulan ini (tanggal libur tidak dihitung). Seri skor: yang bolosnya lebih sedikit menang. ▲▼ dibandingkan peringkat sebelum minggu ini.</p>
+      </div>
+      <h2 class="h2 sect">Kekurangan Regu bulan ini</h2>
+      <div id="kurang" class="grid"></div>
+    </section>
+
+    <section id="v-rekap" role="tabpanel" aria-labelledby="t-rekap" hidden>
+      <div class="card panel">
+        <div class="panel-head">
+          <h2 class="h2">Rekap Bulanan</h2>
+          <label class="inline">Bulan <select id="bulan"></select></label>
+        </div>
+        <p id="rekap-kosong" class="muted" hidden>Belum ada arsip bulan lalu.</p>
+        <ol id="rekap" class="list"></ol>
+      </div>
+      <h2 class="h2 sect">Kekurangan Regu</h2>
+      <div id="rekap-kurang" class="grid"></div>
+    </section>
+  </main>
+</body>
+</html>
