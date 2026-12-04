@@ -94,7 +94,8 @@ module.exports = wrap(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const sql = db(), admin = s.sub, m = req.method;
   const seg = new URL(req.url, 'http://x').pathname.replace(/^\/api\/admin\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
-  const [r1, r2p] = seg;
+  const r1 = seg[0];
+  const r2p = seg[1] ?? (req.query.aksi || req.query.id);
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   const idParam = () => int(r2p, 1, 1e9, 'ID');
 
