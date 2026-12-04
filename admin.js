@@ -14,7 +14,10 @@
     const t = $('#toast'); t.textContent = msg; t.className = bad ? 'bad' : ''; t.hidden = false;
     clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 4500);
   }
-  async function call(path, method = 'GET', body) {
+    async function call(path, method = 'GET', body) {
+    // ubah "piket/12" -> "piket?id=12" dan "piket/preview" -> "piket?aksi=preview" (satu segmen)
+    const i = path.indexOf('/');
+    if (i > 0) { const h = path.slice(0, i), s = path.slice(i + 1); path = h + (s === 'preview' ? '?aksi=preview' : '?id=' + encodeURIComponent(s)); }
     try { return await api('/api/admin/' + path, { method, body, csrf }); }
     catch (e) { if (e.status === 401) tampilLogin('Sesi berakhir, silakan login lagi.'); throw e; }
   }
